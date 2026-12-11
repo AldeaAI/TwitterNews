@@ -1,0 +1,27 @@
+name: Renew Instagram token
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'  # Mondays; a token lasts 60 days, so a few skipped runs do no harm
+  workflow_dispatch:
+
+jobs:
+  renew:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Renew and save the token
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.INSTAGRAM_TOKEN_UPDATER }}
+        run: python -m twitternews.refresh_instagram_token

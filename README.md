@@ -55,3 +55,11 @@ publishing only needs requests and tweepy.
 
 The news bot posts once a day: the workflow has two slots because GitHub skips some scheduled runs,
 and `main.py` stops if a news post already went out that day.
+
+## Instagram token
+
+Instagram Login tokens last 60 days. `refresh_instagram_token.yml` renews the token every Monday and
+saves it back into the `INSTAGRAM_ACCESS_TOKEN` secret. For that it needs the secret
+`INSTAGRAM_TOKEN_UPDATER`: a fine-grained GitHub token, resource owner AldeaAI, only this repository,
+permission "Secrets: read and write". If the token is ever invalidated (password change), generate a
+new one in the Meta app (Instagram → API setup with Instagram login) and paste it into the secret.

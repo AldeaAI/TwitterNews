@@ -151,6 +151,10 @@ def main() -> int:
     parser.add_argument("--upload", action="store_true", help="Upload the image to the GitHub release instead of publishing")
     args = parser.parse_args()
 
+    if not os.path.exists(LATEST_POST):
+        print("[instagram] no news post in this run. Nothing to publish.")
+        return 0
+
     repo = os.environ.get("GITHUB_REPOSITORY")
     if args.upload:
         if not repo:

@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import List, Dict
 import os
 
@@ -28,7 +28,18 @@ def save_history(url: str, history: List[Dict]) -> None:
     """
     Append a new entry to history and persist.
     """
-    new_entry = {"url": url, "date": datetime.now().isoformat()}
+    new_entry = {"url": url, "date": datetime.now(timezone.utc).replace(tzinfo=None).isoformat()}
     history.append(new_entry)
     with open(HISTORY_PATH, "w", encoding="utf-8") as f:
         json.dump(history, f, indent=4)
+
+
+COLOMBIA = timezone(timedelta(hours=-5))
+
+
+def posted_today(history: List[Dict]) -> bool:
+    """True if a news post already went out today (Colombia time). Dates are stored in UTC,
+    without a zone, by save_history (the runners' clock)."""
+    today = datetime.now(COLOMBIA).date()
+    return any(datetime.fromisoformat(item["date"]).replace(tzinfo=timezone.utc).astimezone(COLOMBIA).date() == today
+               for item in history)

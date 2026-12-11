@@ -2,8 +2,14 @@ name: Daily Tweet Generator
 
 on:
   schedule:
-    - cron: '0 14,20 * * *' # Runs at 8:00 and 20:00 UTC every day
+    # 8:00 and 13:00 in Colombia (13:00 and 18:00 UTC). GitHub often runs scheduled jobs late or
+    # skips them, so there are two slots; main.py posts only if nothing went out today.
+    - cron: '0 13,18 * * *'
   workflow_dispatch: # Allows manual triggering
+
+concurrency:
+  group: commits-to-main  # shared with scheduled_posts.yml: both push to main
+  cancel-in-progress: false
 
 jobs:
   generate-tweet:
@@ -41,8 +47,10 @@ jobs:
 
       - name: Commit and push history file
         run: |
-          git add -A
-          git commit -m "Update post history" 
+          git add post_history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update post history"
+          git pull --rebase
           git push
 
       - name: Upload image to GitHub release

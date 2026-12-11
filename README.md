@@ -40,3 +40,18 @@ pip install Pillow instagrapi
 ## Notes
 - The Instagram auto-post feature is optional. If you do not provide credentials, you can upload the generated image and caption manually.
 - The Roboto font file must be available for best results.
+
+## Data posts (scheduled/)
+
+Prepared data posts (official statistics and Aldea's own aggregates) wait in `scheduled/YYYY-MM-DD-slug/`
+with their images and `post.json`. The workflow `scheduled_posts.yml` runs three times each morning
+(Colombia time) and publishes, per platform, the oldest post that is due and not yet published,
+recording it in `scheduled_history.json`. X gets the images plus a reply with the site link; Instagram
+gets a single image or a carousel.
+
+Posts are built locally with the scripts in `posts_src/` (one per batch, with the sources noted at the
+top) and `twitternews/data_post.py` (brand slides: number, bars, lines). Building needs matplotlib;
+publishing only needs requests and tweepy.
+
+The news bot posts once a day: the workflow has two slots because GitHub skips some scheduled runs,
+and `main.py` stops if a news post already went out that day.

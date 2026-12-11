@@ -1,5 +1,5 @@
 """
-Data posts for 15-17 December 2026. Run from the repo root:  python -m posts_src.semana_2026_12_14
+Data posts for 11, 15 and 16 December 2026. Run from the repo root:  python -m posts_src.semana_2026_12_14
 Writes the images and post.json of each post into scheduled/, where the workflow publishes them.
 
 Sources (downloaded 11 Dec 2026):
@@ -16,8 +16,8 @@ from twitternews.data_post import bar_slide, es_number, line_slide, number_slide
 
 pct = lambda v: es_number(v, 1) + "%"
 
-# --- Tue 15 Dec: housing costs in the November IPC ---
-write_post("2026-12-15-ipc-vivienda", "2026-12-15", [
+# --- Fri 11 Dec: housing costs in the November IPC ---
+write_post("2026-12-11-ipc-vivienda", "2026-12-11", [
     bar_slide("Datos oficiales · IPC noviembre 2026",
               "La administración subió 17% en un año; el arriendo, 5,3%",
               ["Administración\n(copropiedad)", "Electricidad", "Inflación total", "Arriendo"],
@@ -29,12 +29,12 @@ write_post("2026-12-15-ipc-vivienda", "2026-12-15", [
    caption="En un año, la cuota de administración de los conjuntos (servicios relacionados con la copropiedad) subió 17,05%, la electricidad 11,15% y el arriendo 5,30%. La inflación total fue 6,62%. Noviembre 2025 a noviembre 2026.",
    source_line=DANE, campaign="ipc_nov_2026")
 
-# --- Wed 16 Dec: new-housing prices (IPVN), carousel ---
+# --- Tue 15 Dec: new-housing prices (IPVN), carousel ---
 areas = {"Cúcuta AM": 15.19, "Neiva": 14.03, "Ibagué": 13.14, "Pereira AM": 12.19, "Manizales": 11.98,
          "Bogotá y Soacha": 11.19, "Barranquilla AM": 10.26, "Popayán": 10.20, "Total 53 municipios": 9.97,
          "Medellín AM": 9.54, "Bucaramanga AM": 8.90, "Armenia": 8.56, "Cali": 8.26, "Cartagena": 7.14,
          "Pasto": 6.20, "Villavicencio": 5.18}
-write_post("2026-12-16-ipvn", "2026-12-16", [
+write_post("2026-12-15-ipvn", "2026-12-15", [
     number_slide("Datos oficiales · Vivienda nueva", "Precio de la vivienda nueva en Bogotá, en un año",
                  "+11,2%", "Subió el precio de la vivienda nueva en Bogotá y Soacha entre el tercer trimestre de 2025 y el de 2026. En el área metropolitana de Medellín subió 9,5%.",
                  DANE + ". Índice de Precios de la Vivienda Nueva (IPVN), III trimestre 2026."),
@@ -47,7 +47,7 @@ write_post("2026-12-16-ipvn", "2026-12-16", [
    caption="El precio de la vivienda nueva subió 11,19% en Bogotá y Soacha y 9,54% en el área metropolitana de Medellín entre el tercer trimestre de 2025 y el de 2026. En los 53 municipios que mide el DANE, 9,97%. Desliza para ver todas las ciudades.",
    source_line=DANE, campaign="ipvn_2026_t3")
 
-# --- Thu 17 Dec: mortgage rates, carousel ---
+# --- Wed 16 Dec: mortgage rates, carousel ---
 SFC = ("Fuente: Superintendencia Financiera de Colombia, datos.gov.co (CC BY-SA 4.0): créditos para compra de vivienda "
        "en pesos, tasa efectiva anual promedio ponderada por monto. Cálculos y diseño: Aldea AI.")
 months = ["nov 2025", "dic", "ene 2026", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov 2026"]
@@ -64,7 +64,7 @@ def cuota(principal: float, ea: float, years: int = 20) -> float:
 before, after = cuota(200e6, novis[0]), cuota(200e6, novis[-1])
 diff_mil = round((after - before) / 1e3)
 pesos = lambda v: '$' + es_number(round(v / 1e3) * 1e3, 0)
-write_post("2026-12-17-tasas", "2026-12-17", [
+write_post("2026-12-16-tasas", "2026-12-16", [
     line_slide("Datos oficiales · Crédito de vivienda", "Las tasas hipotecarias no VIS subieron 2,8 puntos en un año",
                {"No VIS": (months, novis), "VIS": (months, vis)}, "Mes de desembolso", "Tasa efectiva anual (%)",
                SFC, fmt=lambda v: es_number(v, 1), percent=True),

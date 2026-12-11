@@ -1,0 +1,59 @@
+name: Scheduled data posts
+
+on:
+  schedule:
+    # 10:00, 11:00 and 12:00 in Colombia. GitHub often runs scheduled jobs late or skips them;
+    # each run publishes what is due and not yet published (twitternews/scheduled.py).
+    - cron: '0 15,16,17 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: commits-to-main  # shared with daily_tweet_generator.yml: both push to main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # push scheduled_history.json
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install requests tweepy
+
+      - name: Check the Instagram token
+        continue-on-error: true  # reported in the log; X still publishes
+        env:
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: python -m twitternews.scheduled --check-instagram
+
+      - name: Publish what is due
+        id: publish
+        env:
+          TWITTER_API_KEY: ${{ secrets.TWITTER_API_KEY }}
+          TWITTER_API_SECRET: ${{ secrets.TWITTER_API_SECRET }}
+          TWITTER_ACCESS_TOKEN: ${{ secrets.TWITTER_ACCESS_TOKEN }}
+          TWITTER_ACCESS_TOKEN_SECRET: ${{ secrets.TWITTER_ACCESS_TOKEN_SECRET }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: python -m twitternews.scheduled
+
+      - name: Save what was published
+        if: always()
+        run: |
+          git config user.name 'GitHub Actions Bot'
+          git config user.email 'actions-bot@github.com'
+          git add scheduled_history.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Update scheduled post history"
+          git pull --rebase
+          git push

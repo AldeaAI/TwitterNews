@@ -40,3 +40,26 @@ pip install Pillow instagrapi
 ## Notes
 - The Instagram auto-post feature is optional. If you do not provide credentials, you can upload the generated image and caption manually.
 - The Roboto font file must be available for best results.
+
+## Data posts (scheduled/)
+
+Prepared data posts (official statistics and Aldea's own aggregates) wait in `scheduled/YYYY-MM-DD-slug/`
+with their images and `post.json`. The workflow `scheduled_posts.yml` runs three times each morning
+(Colombia time) and publishes, per platform, the oldest post that is due and not yet published,
+recording it in `scheduled_history.json`. X gets the images plus a reply with the site link; Instagram
+gets a single image or a carousel.
+
+Posts are built locally with the scripts in `posts_src/` (one per batch, with the sources noted at the
+top) and `twitternews/data_post.py` (brand slides: number, bars, lines). Building needs matplotlib;
+publishing only needs requests and tweepy.
+
+The news bot posts once a day: the workflow has two slots because GitHub skips some scheduled runs,
+and `main.py` stops if a news post already went out that day.
+
+## Instagram token
+
+Instagram Login tokens last 60 days. `refresh_instagram_token.yml` renews the token every Monday and
+saves it back into the `INSTAGRAM_ACCESS_TOKEN` secret. For that it needs the secret
+`INSTAGRAM_TOKEN_UPDATER`: a fine-grained GitHub token, resource owner AldeaAI, only this repository,
+permission "Secrets: read and write". If the token is ever invalidated (password change), generate a
+new one in the Meta app (Instagram → API setup with Instagram login) and paste it into the secret.

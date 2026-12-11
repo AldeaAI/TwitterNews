@@ -94,3 +94,24 @@ def post_tweet_with_image(text: str, image_path: str) -> Optional[str]:
     except Exception as e:
         print(f"❌ An unexpected error occurred: {e}")
         return None
+
+
+def _clients():
+    keys = [os.environ.get(k) for k in ("TWITTER_API_KEY", "TWITTER_API_SECRET", "TWITTER_ACCESS_TOKEN", "TWITTER_ACCESS_TOKEN_SECRET")]
+    if not all(keys):
+        raise RuntimeError("Missing Twitter credentials (TWITTER_* environment variables).")
+    api = tweepy.API(tweepy.OAuth1UserHandler(*keys))
+    client = tweepy.Client(consumer_key=keys[0], consumer_secret=keys[1], access_token=keys[2], access_token_secret=keys[3])
+    return api, client
+
+
+def post_with_images(text: str, image_paths: list, reply_to: Optional[str] = None) -> str:
+    """Post `text` with up to 4 images (X's limit), optionally as a reply. Returns the post id; raises on failure."""
+    api, client = _clients()
+    media_ids = [api.media_upload(filename=p).media_id for p in image_paths[:4]] or None
+    response = client.create_tweet(text=text, media_ids=media_ids, in_reply_to_tweet_id=reply_to)
+    data = getattr(response, "data", None)
+    post_id = data.get("id") if isinstance(data, dict) else getattr(data, "id", None)
+    if not post_id:
+        raise RuntimeError("X returned no post id")
+    return str(post_id)

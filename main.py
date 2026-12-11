@@ -26,7 +26,7 @@ Usage:
 # - twitternews.twitter_utils: posting implementation that reads TWITTER_* from environment
 import sys
 from twitternews.config import get_api_key, get_twitter_credentials, load_sources
-from twitternews.history import load_history, save_history
+from twitternews.history import load_history, posted_today, save_history
 from twitternews.agents import news_research_agent, impact_analysis_agent, post_copy_agent, tweet_optimizer_agent
 from twitternews.twitter_utils import post_tweet, post_tweet_with_image
 from twitternews.image_post import build_post_image
@@ -84,6 +84,11 @@ def main():
     # Load valid sources to search and the existing history of posted URLs
     sources = load_sources()
     history = load_history()
+
+    # One news post a day: the workflow runs twice because GitHub skips some scheduled runs.
+    if posted_today(history) and "--force" not in sys.argv:
+        print("A news post already went out today. Nothing to do.")
+        return
 
     print(f"Loaded {len(sources)} news sources. Found {len(history)} articles in history.")
 

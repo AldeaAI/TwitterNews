@@ -123,6 +123,22 @@ def publish_instagram(post: dict) -> Optional[str]:
 PLATFORMS = {"x": publish_x, "instagram": publish_instagram}
 
 
+def check_instagram() -> int:
+    """Check the Instagram token without publishing: prints the account it belongs to, or why it fails."""
+    user_id, token = os.environ.get("INSTAGRAM_USER_ID"), os.environ.get("INSTAGRAM_ACCESS_TOKEN")
+    if not user_id or not token:
+        print("[instagram] INSTAGRAM_USER_ID or INSTAGRAM_ACCESS_TOKEN not set")
+        return 1
+    resp = requests.get(f"{GRAPH_URL}/me", params={"fields": "user_id,username", "access_token": token}, timeout=30)
+    if not resp.ok:
+        print(f"[instagram] token NOT valid: {resp.status_code} {resp.text}")
+        return 1
+    me = resp.json()
+    match = str(me.get("user_id")) == str(user_id) or str(me.get("id")) == str(user_id)
+    print(f"[instagram] token valid for @{me.get('username')}; INSTAGRAM_USER_ID {'matches' if match else 'does NOT match ' + str(me)}")
+    return 0 if match else 1
+
+
 def run(dry_run: bool = False) -> int:
     """Per platform, publish the oldest post that is due and not yet published there. Platforms
     advance independently, so one that fails (an expired token) does not hold back the other."""
@@ -152,4 +168,4 @@ def run(dry_run: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(run(dry_run="--dry-run" in sys.argv))
+    sys.exit(check_instagram() if "--check-instagram" in sys.argv else run(dry_run="--dry-run" in sys.argv))

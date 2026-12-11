@@ -29,6 +29,13 @@ jobs:
       - name: Install dependencies
         run: pip install requests tweepy
 
+      - name: Check the Instagram token
+        continue-on-error: true  # reported in the log; X still publishes
+        env:
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: python -m twitternews.scheduled --check-instagram
+
       - name: Publish what is due
         id: publish
         env:

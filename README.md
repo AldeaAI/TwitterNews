@@ -46,7 +46,7 @@ pip install Pillow instagrapi
 Prepared data posts (official statistics and Aldea's own aggregates) wait in `scheduled/YYYY-MM-DD-slug/`
 with their images and `post.json`. The workflow `scheduled_posts.yml` runs three times each morning
 (Colombia time) and publishes, per platform, the oldest post that is due and not yet published,
-recording it in `scheduled_history.json`. X gets the images plus a reply with the site link; Instagram
+recording it in `scheduled_history.json`. X gets the images and text without links (a link raises the price from $0.015 to $0.20); Instagram
 gets a single image or a carousel.
 
 Posts are built locally with the scripts in `posts_src/` (one per batch, with the sources noted at the

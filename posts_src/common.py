@@ -6,6 +6,7 @@ from typing import List
 from PIL import Image
 
 from twitternews.data_post import save
+from twitternews.scheduled import LINK
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "scheduled")
@@ -30,11 +31,12 @@ def write_post(slug: str, day: str, slides: List[Image.Image], x_text: str, capt
         save(slide, os.path.join(folder, names[-1]))
     if len(x_text) > 280:
         raise ValueError(f"{slug}: X text has {len(x_text)} characters (max 280)")
+    if LINK.search(x_text):
+        raise ValueError(f"{slug}: X text contains a link (X charges $0.20 for posts with links)")
     post = {
         "date": day,
         "images": names,
         "x_text": x_text,
-        "x_reply": f"Calcula gratis el valor estimado de tu propiedad: {link(campaign, 'x', path)}",
         "instagram_caption": f"{caption}\n\n{source_line}\n\nCalcula gratis el valor estimado de tu propiedad: enlace en la bio.\n\n{HASHTAGS}",
     }
     with open(os.path.join(folder, "post.json"), "w", encoding="utf-8") as f:

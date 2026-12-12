@@ -5,8 +5,7 @@ Each post is a folder scheduled/YYYY-MM-DD-slug/ with its images (JPEG, 1080x135
   {
     "date": "2026-12-16",                    publish on or after this day (Colombia time)
     "images": ["1.jpg", "2.jpg"],            1 image = single post; 2-10 = Instagram carousel
-    "x_text": "...",                         X post (X shows the first 4 images)
-    "x_reply": "Más en https://...",         optional: a reply with the link (X charges more for links)
+    "x_text": "...",                         X post, no links: X charges $0.20 instead of $0.015
     "instagram_caption": "..."
   }
 
@@ -19,6 +18,7 @@ the commit being run (GITHUB_SHA).
 """
 import json
 import os
+import re
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -105,12 +105,14 @@ def instagram_post(user_id: str, token: str, urls: List[str], caption: str) -> s
     return publish_container(user_id, token, container)
 
 
+LINK = re.compile(r"https?://|www\.|\b[a-z0-9-]+\.(co|com|org|net|gov)\b", re.IGNORECASE)
+
+
 def publish_x(post: dict) -> str:
-    post_id = post_with_images(post["x_text"], post["paths"])
-    if post.get("x_reply"):
-        time.sleep(3)
-        post_with_images(post["x_reply"], [], reply_to=post_id)
-    return post_id
+    # No links on X: a post with a link costs $0.20 instead of $0.015
+    if LINK.search(post["x_text"]):
+        raise ValueError("x_text contains a link; X posts are published without links")
+    return post_with_images(post["x_text"], post["paths"])
 
 
 def publish_instagram(post: dict) -> Optional[str]:

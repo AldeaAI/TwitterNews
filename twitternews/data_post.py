@@ -122,6 +122,7 @@ def bar_slide(kicker: str, title: str, labels: Sequence[str], values: Sequence[f
         ax.text(bar.get_width() + top * 0.015, bar.get_y() + bar.get_height() / 2, fmt(v),
                 va="center", fontsize=24, color=INK, fontweight="bold")
     ax.set_xlim(0, top * 1.22)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=6, integer=True))  # labels have no decimals
     ax.set_xlabel(value_label)
     ax.set_ylabel(category_label)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: es_number(v, 0)))
@@ -175,3 +176,56 @@ def save(img: Image.Image, path: str) -> str:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     img.save(path, "JPEG", quality=92)
     return path
+
+
+def tiles_slide(kicker: str, title: str, tiles: Sequence[Tuple[str, str, str]], text: str, source: str,
+                unit: str = "por m²") -> Image.Image:
+    """Up to four stat tiles in a 2×2 grid (label, number, a short line under the number); report covers."""
+    img, y = _frame(kicker, title)
+    draw = ImageDraw.Draw(img)
+    y += 20
+    tw, th, gap = (W - 2 * M - 30) // 2, 300, 30
+    for i, (label, number, line) in enumerate(tiles):
+        x0, y0 = M + (i % 2) * (tw + gap), y + (i // 2) * (th + gap)
+        draw.rounded_rectangle((x0, y0, x0 + tw, y0 + th), radius=18, fill="#EEF2FD")
+        yy = y0 + 26
+        for part in _wrap(label, _font(FONT_BOLD, 28), tw - 50):
+            draw.text((x0 + 26, yy), part, font=_font(FONT_BOLD, 28), fill=INK)
+            yy += 36
+        draw.text((x0 + 22, y0 + 120), number, font=_font(FONT_BOLD, 76), fill=BLUE)
+        draw.text((x0 + 26, y0 + 212), unit, font=_font(FONT_REG, 26), fill=MUTED)
+        draw.text((x0 + 26, y0 + 248), line, font=_font(FONT_BOLD, 26), fill=INK)
+    rows = (len(tiles) + 1) // 2
+    _text(img, text, y + rows * (th + gap) + 10, size=32)
+    _footer(img, source)
+    return img
+
+
+def dumbbell_slide(kicker: str, title: str, categories: Sequence[str], first: Sequence[float],
+                   second: Sequence[float], first_name: str, second_name: str, value_label: str,
+                   category_label: str, source: str, note: str = "") -> Image.Image:
+    """Two values per row joined by a line: the first series in blue, the second in grey."""
+    img, y = _frame(kicker, title)
+    if note:
+        y = _text(img, note, y, size=30, color=MUTED) + 10
+    fig, ax = plt.subplots(figsize=(9.6, (H - 230 - y) / 100))
+    rows = range(len(categories))
+    for r, a, b in zip(rows, first, second):
+        ax.plot([a, b], [r, r], color=GRID, linewidth=6, zorder=1)
+    ax.scatter(first, rows, s=320, color=BLUE, zorder=2, label=first_name)
+    ax.scatter(second, rows, s=320, color=GREY_BAR, zorder=2, label=second_name)
+    ax.set_yticks(list(rows))
+    ax.set_yticklabels(categories)
+    ax.set_xlabel(value_label)
+    ax.set_ylabel(category_label)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: es_number(v, 0)))
+    ax.grid(axis="x", color=GRID)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(length=0)
+    ax.legend(loc="upper left", frameon=False, fontsize=24)
+    fig.tight_layout()
+    _paste_chart(img, fig, y, H - 230)
+    _footer(img, source)
+    return img

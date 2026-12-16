@@ -207,8 +207,6 @@ class Topics:
         else:
             title = f"Las {kinds} de {name(municipality)} donde más se pide por m²"
         note = f"Apartamentos usados en venta, {self.period}. Precio mediano por m². Solo {kinds} con suficientes apartamentos."
-        if kind == "comuna":
-            note += " Límites: © colaboradores de OpenStreetMap."
         slide = bar_slide(K, title, [c["name"] for c in cells], [c["median"] / 1e6 for c in cells],
                           "Precio de oferta por m² (millones de $)", "Localidad" if kind == "localidad" else "Comuna o corregimiento", OWN,
                           note=note, fmt=lambda v: es_number(v, 1) + " M")

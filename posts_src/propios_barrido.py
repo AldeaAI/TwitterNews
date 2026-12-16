@@ -190,6 +190,39 @@ class Topics:
                f"{self.period}. Solo barrios con suficientes apartamentos publicados.")
         return [slide], x, cap
 
+    # ---- localidades (Bogotá) and comunas (Medellín) (9 and 30 Mar)
+    def zonas(self, municipality: str):
+        res = self.r.get("apartments_by_area", {}).get(municipality)
+        require(res is not None, f"no area figure for {municipality}")
+        self.complete(res["complete"], f"areas {municipality}")
+        require(res["placed_share"] >= 0.8, f"only {res['placed_share']:.0%} of {municipality} listings placed")
+        cells = res["cells"]
+        require(len(cells) >= 5, f"fewer than five areas of {municipality} passed")
+        kind = res["kind"]
+        kinds = "localidades" if kind == "localidad" else "comunas"
+        rank = res["ranking"]
+        top = cells[0]["name"]
+        if rank["top_is_highest"]:
+            title = f"{top}, la {kind} de {name(municipality)} donde más se pide por m²"
+        else:
+            title = f"Las {kinds} de {name(municipality)} donde más se pide por m²"
+        note = f"Apartamentos usados en venta, {self.period}. Precio mediano por m². Solo {kinds} con suficientes apartamentos."
+        if kind == "comuna":
+            note += " Límites: © colaboradores de OpenStreetMap."
+        slide = bar_slide(K, title, [c["name"] for c in cells], [c["median"] / 1e6 for c in cells],
+                          "Precio de oferta por m² (millones de $)", kind.capitalize(), OWN,
+                          note=note, fmt=lambda v: es_number(v, 1) + " M")
+        lead = (f"{top} fue la {kind} de {name(municipality)} donde más se pidió" if rank["top_is_highest"]
+                else f"{top} y {cells[1]['name']} fueron las {kinds} de {name(municipality)} donde más se pidió")
+        x = f"{lead} por m² de apartamento usado ({mill(cells[0]['median'])} millones"
+        x += ")." if rank["top_is_highest"] else f" y {mill(cells[1]['median'])} millones)."
+        if rank["bottom_is_lowest"]:
+            x += f" La de menor precio, entre las que tienen suficientes datos: {cells[-1]['name']}."
+        x += " Precios de oferta, Aldea AI."
+        cap = (f"Precio de oferta por m² de apartamento usado en las {kinds} de {name(municipality)}, {self.period}. "
+               f"Solo {kinds} con suficientes apartamentos publicados.")
+        return [slide], x, cap
+
     # ---- parking (23 Feb)
     def parqueadero(self):
         eff = {r: self.r["premiums"][r]["effects"]["parking_1"] for r in REGIONS}
@@ -300,6 +333,8 @@ def all_topics(t: Topics, report: dict):
         "bogota-vs-aburra": t.bogota_vs_aburra,
         "barrios-envigado": lambda: t.barrios("Envigado"),
         "barrios-sabaneta": lambda: t.barrios("Sabaneta"),
+        "localidades-bogota": lambda: t.zonas("Bogotá D.C."),
+        "comunas-medellin": lambda: t.zonas("Medellín"),
     }
 
 

@@ -210,7 +210,7 @@ class Topics:
         if kind == "comuna":
             note += " Límites: © colaboradores de OpenStreetMap."
         slide = bar_slide(K, title, [c["name"] for c in cells], [c["median"] / 1e6 for c in cells],
-                          "Precio de oferta por m² (millones de $)", kind.capitalize(), OWN,
+                          "Precio de oferta por m² (millones de $)", "Localidad" if kind == "localidad" else "Comuna o corregimiento", OWN,
                           note=note, fmt=lambda v: es_number(v, 1) + " M")
         lead = (f"{top} fue la {kind} de {name(municipality)} donde más se pidió" if rank["top_is_highest"]
                 else f"{top} y {cells[1]['name']} fueron las {kinds} de {name(municipality)} donde más se pidió")

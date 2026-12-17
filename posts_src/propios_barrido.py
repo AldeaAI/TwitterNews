@@ -24,8 +24,8 @@ from twitternews.data_post import bar_slide, dumbbell_slide, es_number, number_s
 from twitternews.image_post import FONT_BOLD, _font
 
 REPORT = os.path.join(os.path.dirname(ROOT), "aldea-avaluo", "reports", "market_report.json")
-OWN = "Fuente: AldeaAI, precios de oferta de vivienda usada. Cálculos y diseño: AldeaAI."
-K = "Precio de oferta · AldeaAI"
+OWN = "Fuente: Aldea AI, precios de oferta de vivienda usada. Cálculos y diseño: Aldea AI."
+K = "Precio de oferta · Aldea AI"
 NAMES = {"Itagui": "Itagüí", "Bogotá D.C.": "Bogotá"}
 REGIONS = ("Bogotá", "Valle de Aburrá")
 MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
@@ -96,7 +96,7 @@ class Topics:
                           fmt=lambda v: es_number(v, 1) + " M")
         x = (f"{en(region, True)}, el m² de un apartamento usado de estrato {tb['top']} se pide a {mill(cells[-1]['median'])} "
              f"millones y el de estrato {tb['bottom']} a {mill(cells[0]['median'])} millones ({self.period}). "
-             "Precios de oferta, AldeaAI.")
+             "Precios de oferta, Aldea AI.")
         cap = (f"Precio de oferta mediano por m² de los apartamentos usados {en(region)}, por estrato, {self.period}. "
                "Mostramos solo los estratos con suficientes apartamentos publicados.")
         return [slide], x, cap
@@ -148,7 +148,7 @@ class Topics:
                           "Alcobas", OWN, note=f"Apartamentos usados en venta {en(region)}, {self.period}. Precio mediano.",
                           highlight=["2 alcobas", "3 alcobas"], fmt=lambda v: es_number(v, 0) + " M")
         x = (f"{en(region, True)}, un apartamento usado de 3 alcobas se pide, en mediana, {mill(step['difference'], 0)} "
-             f"millones más caro que uno de 2 ({self.period}). Precios de oferta, AldeaAI.")
+             f"millones más caro que uno de 2 ({self.period}). Precios de oferta, Aldea AI.")
         cap = f"Precio de oferta mediano de los apartamentos usados {en(region)} según el número de alcobas, {self.period}."
         return [slide], x, cap
 
@@ -168,7 +168,7 @@ class Topics:
                           highlight=[name(lo["largest"]), name(lo["smallest"])], fmt=lambda v: es_number(v, 0) + " m²")
         x = (f"Con {budget} millones se ofrecen apartamentos usados de {es_number(cells[0]['median'], 0)} m² en "
              f"{name(cells[0]['name'])} y de {es_number(cells[-1]['median'], 0)} m² en {name(cells[-1]['name'])} "
-             f"({self.period}). Precios de oferta, AldeaAI.")
+             f"({self.period}). Precios de oferta, Aldea AI.")
         cap = f"Área típica de los apartamentos usados que se ofrecen por unos {budget} millones en cada municipio, {self.period}."
         return [slide], x, cap
 
@@ -185,7 +185,7 @@ class Topics:
                           note=f"Apartamentos usados en venta, {self.period}. Precio mediano por m².",
                           fmt=lambda v: es_number(v, 1) + " M")
         x = (f"Los barrios de {name(municipality)} donde más se pide por m² de apartamento usado: {cells[0]['display']} "
-             f"({mill(cells[0]['median'])} millones), {cells[1]['display']} y {cells[2]['display']}. Precios de oferta, AldeaAI.")
+             f"({mill(cells[0]['median'])} millones), {cells[1]['display']} y {cells[2]['display']}. Precios de oferta, Aldea AI.")
         cap = (f"Barrios y sectores de {name(municipality)} con el precio de oferta por m² más alto, apartamentos usados, "
                f"{self.period}. Solo barrios con suficientes apartamentos publicados.")
         return [slide], x, cap
@@ -216,7 +216,7 @@ class Topics:
         x += ")." if rank["top_is_highest"] else f" y {mill(cells[1]['median'])} millones)."
         if rank["bottom_is_lowest"]:
             x += f" La de menor precio, entre las que tienen suficientes datos: {cells[-1]['name']}."
-        x += " Precios de oferta, AldeaAI."
+        x += " Precios de oferta, Aldea AI."
         cap = (f"Precio de oferta por m² de apartamento usado en las {kinds} de {name(municipality)}, {self.period}. "
                f"Solo {kinds} con suficientes apartamentos publicados.")
         return [slide], x, cap
@@ -236,7 +236,7 @@ class Topics:
                            f"millones ({pct(eff[other]['premium'])}).", OWN)
         x = (f"Un parqueadero suma {pct(eff[main]['premium'])} al precio pedido por un apartamento usado en el Valle "
              f"de Aburrá y {pct(eff[other]['premium'])} en Bogotá, frente a uno parecido sin parqueadero ({self.period}). "
-             "Precios de oferta, AldeaAI.")
+             "Precios de oferta, Aldea AI.")
         cap = ("Cuánto más se pide por un apartamento usado con parqueadero, comparando apartamentos parecidos en tamaño, "
                f"estrato, antigüedad y barrio. {self.period.capitalize()}.")
         return [big], x, cap
@@ -256,7 +256,7 @@ class Topics:
                           note=f"Apartamentos usados en venta {en(region)}, {self.period}. Mismo tamaño, estrato y barrio.",
                           highlight=["Menos de 5 años"], fmt=lambda v: es_number(v, 0) + "%")
         x = (f"{en(region, True)}, un apartamento usado de menos de 5 años se pide {pct(new['premium'])} más caro que uno "
-             f"parecido de más de 20 ({self.period}). Precios de oferta, AldeaAI.")
+             f"parecido de más de 20 ({self.period}). Precios de oferta, Aldea AI.")
         cap = ("Cuánto más se pide por un apartamento según la antigüedad del edificio, comparando apartamentos parecidos "
                f"en tamaño, estrato y barrio. {region}, {self.period}.")
         return [slide], x, cap
@@ -298,7 +298,7 @@ class Topics:
                                "Precio de oferta por m² (millones de $)", "Estrato", OWN,
                                note=f"Apartamentos usados en venta, {self.period}. Precio mediano por m².")
         x = (f"{when}, el m² de un apartamento usado se pide {side} en el Valle de Aburrá que en Bogotá ({self.period}). "
-             "Precios de oferta, AldeaAI.")
+             "Precios de oferta, Aldea AI.")
         cap = f"Precio de oferta por m² de los apartamentos usados, estrato por estrato: Bogotá frente al Valle de Aburrá, {self.period}."
         return [slide], x, cap
 

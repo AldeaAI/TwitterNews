@@ -1,5 +1,5 @@
 """
-First own-data posts (Aldea AI asking prices): 17 and 23 December 2026. Run from the repo root,
+First own-data posts (AldeaAI asking prices): 17 and 23 December 2026. Run from the repo root,
 with aldea-avaluo checked out next to this repo:  python -m posts_src.propios_casas_2026_12
 
 Figures come from aldea-avaluo/reports/market_report.json (aldea-market-report, as of Dec 2026,
@@ -14,8 +14,8 @@ from posts_src.common import ROOT, write_post
 from twitternews.data_post import bar_slide, es_number, line_slide, number_slide
 
 REPORT = os.path.join(os.path.dirname(ROOT), "aldea-avaluo", "reports", "market_report.json")
-OWN = "Fuente: Aldea AI, precios de oferta de vivienda usada. Cálculos y diseño: Aldea AI."
-K = "Precio de oferta · Aldea AI"
+OWN = "Fuente: AldeaAI, precios de oferta de vivienda usada. Cálculos y diseño: AldeaAI."
+K = "Precio de oferta · AldeaAI"
 NAMES = {"Itagui": "Itagüí"}
 
 with open(REPORT, encoding="utf-8") as f:
@@ -49,7 +49,7 @@ write_post("2026-12-17-casas-municipio", "2026-12-17", [
               highlight=["Envigado", "Medellín"], fmt=mill),
 ], x_text=(f"Envigado es el municipio del Valle de Aburrá donde más se pide por m² de casa usada: "
            f"{pesos_m(top)} millones en {year}. En Medellín, {pesos_m(cells[1])} millones; "
-           f"en {NAMES.get(bottom['name'], bottom['name'])}, {pesos_m(bottom)} millones. Precios de oferta, Aldea AI."),
+           f"en {NAMES.get(bottom['name'], bottom['name'])}, {pesos_m(bottom)} millones. Precios de oferta, AldeaAI."),
    caption=(f"¿Cuánto se pide por el m² de una casa usada en el Valle de Aburrá? En {year}, el precio de oferta "
             f"mediano fue de {pesos_m(top)} millones en Envigado, {pesos_m(cells[1])} millones en Medellín y "
             f"{pesos_m(bottom)} millones en {NAMES.get(bottom['name'], bottom['name'])}. "
@@ -72,7 +72,7 @@ write_post("2026-12-23-casas-medellin", "2026-12-23", [
                note="Casas parecidas: el cálculo descuenta tamaño, estrato, antigüedad, baños y parqueaderos.",
                fmt=lambda v: es_number(v, 1)),
 ], x_text=(f"El precio de oferta por m² de las casas usadas en Medellín subió {pct(change)} en un año, "
-           "comparando casas parecidas (último trimestre de 2025 frente al de 2026). Precios de oferta, Aldea AI."),
+           "comparando casas parecidas (último trimestre de 2025 frente al de 2026). Precios de oferta, AldeaAI."),
    caption=(f"Las casas usadas en Medellín se ofrecen {pct(change)} más caras por m² que hace un año. Comparamos "
             "casas parecidas en tamaño, estrato, antigüedad, baños y parqueaderos, para que el cambio no se deba "
             "a qué casas se publicaron. Último trimestre de 2025 frente al de 2026. Desliza para ver el trimestre a trimestre."),

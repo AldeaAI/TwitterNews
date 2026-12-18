@@ -68,7 +68,7 @@ def _footer(img: Image.Image, source: str) -> None:
     for line in lines:
         draw.text((M, y), line, font=font, fill=MUTED)
         y += 32
-    draw.text((M, H - M - 10), "aldeaai.co", font=_font(FONT_BOLD, 26), fill=BLUE)
+    draw.text((M, H - M - 10), "AldeaAI.co", font=_font(FONT_BOLD, 26), fill=BLUE)
     logo = _logo(120)
     img.paste(logo, (W - M - 120 + 8, H - M - 75), logo)
 

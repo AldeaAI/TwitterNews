@@ -119,7 +119,7 @@ class Topics:
                         line = "Se mantuvo estable en un año"
                 tiles.append((f"{label} {region}", mill(res["cells"][0]["median"]) + " M", line))
         cover = tiles_slide(f"Informe Aldea de precios de oferta · {self.period}", "Lo que se pide hoy por la vivienda usada",
-                            tiles, "Precio de oferta mediano por m², en millones de pesos. Informe completo en aldeaai.co/informe.", OWN)
+                            tiles, "Precio de oferta mediano por m², en millones de pesos. Informe completo en AldeaAI.co/informe.", OWN)
         mun = self.r["apartments_by_municipality"]
         self.complete(mun["complete"], "municipalities")
         cells = mun["cells"]

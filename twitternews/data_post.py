@@ -224,7 +224,7 @@ def dumbbell_slide(kicker: str, title: str, categories: Sequence[str], first: Se
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     ax.tick_params(length=0)
-    ax.legend(loc="upper left", frameon=False, fontsize=24)
+    ax.legend(loc="best", frameon=False, fontsize=24)  # away from the points
     fig.tight_layout()
     _paste_chart(img, fig, y, H - 230)
     _footer(img, source)

@@ -54,7 +54,7 @@ top) and `twitternews/data_post.py` (brand slides: number, bars, lines). Buildin
 publishing only needs requests and tweepy.
 
 The news bot posts every other day: the workflow has two slots because GitHub skips some scheduled runs,
-and `main.py` stops if a news post already went out that day.
+and `main.py` stops if a news post went out that day or the day before.
 
 ## Instagram token
 

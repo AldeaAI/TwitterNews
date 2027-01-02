@@ -2,8 +2,8 @@ name: Daily Tweet Generator
 
 on:
   schedule:
-    # 8:00 and 13:00 in Colombia (13:00 and 18:00 UTC). GitHub often runs scheduled jobs late or
-    # skips them, so there are two slots; main.py posts only if nothing went out today.
+    # 8:00 and 13:00 in Colombia (13:00 and 18:00 UTC). main.py posts every other day. GitHub often runs scheduled jobs late or
+    # skips them, so there are two slots.
     - cron: '0 13,18 * * *'
   workflow_dispatch: # Allows manual triggering
 

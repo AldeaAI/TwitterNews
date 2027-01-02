@@ -37,9 +37,10 @@ def save_history(url: str, history: List[Dict]) -> None:
 COLOMBIA = timezone(timedelta(hours=-5))
 
 
-def posted_today(history: List[Dict]) -> bool:
-    """True if a news post already went out today (Colombia time). Dates are stored in UTC,
-    without a zone, by save_history (the runners' clock)."""
+def posted_recently(history: List[Dict], days: int = 2) -> bool:
+    """True if a news post went out in the last `days` calendar days, today included (Colombia
+    time). With days=2 the bot posts every other day. Dates are stored in UTC, without a zone,
+    by save_history (the runners' clock)."""
     today = datetime.now(COLOMBIA).date()
-    return any(datetime.fromisoformat(item["date"]).replace(tzinfo=timezone.utc).astimezone(COLOMBIA).date() == today
+    return any((today - datetime.fromisoformat(item["date"]).replace(tzinfo=timezone.utc).astimezone(COLOMBIA).date()).days < days
                for item in history)

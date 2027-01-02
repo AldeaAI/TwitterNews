@@ -53,7 +53,7 @@ Posts are built locally with the scripts in `posts_src/` (one per batch, with th
 top) and `twitternews/data_post.py` (brand slides: number, bars, lines). Building needs matplotlib;
 publishing only needs requests and tweepy.
 
-The news bot posts once a day: the workflow has two slots because GitHub skips some scheduled runs,
+The news bot posts every other day: the workflow has two slots because GitHub skips some scheduled runs,
 and `main.py` stops if a news post already went out that day.
 
 ## Instagram token
